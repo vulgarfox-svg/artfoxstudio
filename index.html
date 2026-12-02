@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru" data-theme="light" data-mode="static" data-base="./" data-page="home">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#153449">
+  <meta name="description" content="ArtFoxStudio Desktop для Windows. Цифровая иллюстрация на планшете, рисование по слоям и покадровая анимация с независимыми дорожками.">
+  <title>ArtFoxStudio Desktop</title>
+  <link rel="icon" type="image/webp" href="./assets/paw.webp">
+  <script>
+    document.documentElement.classList.add('has-js');
+    try {
+      const preference = localStorage.getItem('artfox.site.theme');
+      if (preference === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+    if (document.documentElement.dataset.mode === 'portable' && location.hash.startsWith('#/')) document.documentElement.dataset.reader = 'true';
+  </script>
+  <link rel="stylesheet" href="./assets/site.css">
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14A8.6 8.6 0 0 1 10 3.8 8.7 8.7 0 1 0 20.2 14Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/></symbol><symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m2 4.3 8.1-1.1v8.1H2zm9.5-1.3L22 1.5v9.8H11.5zM2 12.7h8.1v8L2 19.6zm9.5 0H22v9.8l-10.5-1.6z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14m-5-5 5 5-5 5"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M19.5 12h-14m5-5-5 5 5 5"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M8.5 3.5h-5v5m12-5h5v5m-17 7v5h5m12-5v5h-5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.6"/></symbol><symbol id="i-off" viewBox="0 0 24 24"><path d="m3 3 18 18M10 6.2C16 5 19.6 9.5 22 12a19 19 0 0 1-3.9 3.9M6.5 7.6A22 22 0 0 0 2 12s3.6 6 10 6c1.3 0 2.7-.3 3.9-.8"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.6a.8.8 0 0 1 1.2-.7l11 7.4a.86.86 0 0 1 0 1.4l-11 7.4a.8.8 0 0 1-1.2-.7Z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.5 4h3.8v16H6.5zm7.2 0h3.8v16h-3.8z"/></symbol></defs></svg>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="mast">
+    <div class="shell mast-inner">
+      <a class="brand" href="#cover" aria-label="ArtFoxStudio, главная"><img src="./assets/paw.webp" width="38" height="38" alt=""><span>ArtFoxStudio</span></a>
+      <nav class="navigation" id="navigation" aria-label="Главное меню">
+        <a href="#about" data-nav="about">О программе</a>
+        <a href="features.html" data-nav="features">Возможности</a>
+        <a href="news/index.html" data-nav="news">Новости</a>
+      </nav>
+      <div class="mast-actions">
+        <button id="theme" class="icon-button" type="button" aria-label="Включить тёмную тему" title="Включить тёмную тему"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg></button>
+        <a class="release-link" href="release.html" data-nav="release"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-windows"></use></svg><span>Выпуск</span></a>
+        <button class="icon-button menu-button" id="menu-button" aria-expanded="false" aria-controls="navigation" aria-label="Открыть меню" type="button"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="home">
+  <section id="cover" class="cover" aria-labelledby="main-title">
+    <picture class="cover-art">
+      <source media="(max-width:620px) and (orientation:portrait)" srcset="./assets/portrait.webp" type="image/webp" width="1254" height="1254">
+      <img id="panorama" src="./assets/hero.webp" width="2002" height="786" fetchpriority="high" alt="Рыжий лис с рюкзаком сидит на скале и смотрит на реку среди заснеженных гор.">
+    </picture>
+    <div class="shell cover-inner">
+      <div class="cover-copy">
+        <h1 id="main-title">ArtFoxStudio <span>Desktop</span></h1>
+        <p class="cover-intro">Редактор для цифрового рисунка<br class="wide-break"> и покадровой анимации на Windows.</p>
+        <div class="cover-actions">
+          <a class="button primary-on-dark" href="features.html">Возможности редактора</a>
+          <a href="release.html" class="hero-link">О первом выпуске <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="about" class="about-section section shell" aria-labelledby="about-title">
+    <div class="about-copy">
+      <h2 id="about-title">О программе</h2>
+      <p>В ArtFoxStudio Desktop можно нарисовать иллюстрацию с чистого холста или оживить её по кадрам. Редактор рассчитан на работу с графическим планшетом.</p>
+      <p>Для чистого контура настройте <a class="about-topic" href="features.html#smoothing">сглаживание кисти</a> и нажим пера. Эскиз, цвет и свет можно разнести по слоям. Для анимации у каждой части персонажа своя дорожка, а фон может быть общим для всех кадров.</p>
+    </div>
+    <dl class="formats" aria-label="Форматы файлов">
+      <div><dt>Проект</dt><dd><strong>.artstudio</strong><span>Слои, маски, референсы и ключи анимации</span></dd></div>
+      <div><dt>Иллюстрация</dt><dd><strong>PNG · PSD</strong><span>Готовая картинка или обмен слоями</span></dd></div>
+      <div><dt>Анимация</dt><dd><strong>GIF</strong><span>Последовательность кадров для просмотра</span></dd></div>
+    </dl>
+  </section>
+  <section class="editor-section" id="studio" aria-labelledby="studio-title">
+    <div class="section shell">
+      <header class="section-head"><h2 id="studio-title">Внутри редактора</h2><a class="more" href="features.html">Все возможности <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a></header>
+      <div class="gallery">
+        <div class="gallery-tabs" role="tablist" aria-label="Возможности редактора"><button role="tab" id="tab-workspace" data-view="workspace" aria-controls="view-panel" aria-selected="true" tabindex="0" type="button">Кисти</button><button role="tab" id="tab-balance" data-view="balance" aria-controls="view-panel" aria-selected="false" tabindex="-1" type="button">Слои и цвет</button><button role="tab" id="tab-references" data-view="references" aria-controls="view-panel" aria-selected="false" tabindex="-1" type="button">Референсы</button><button role="tab" id="tab-transform" data-view="transform" aria-controls="view-panel" aria-selected="false" tabindex="-1" type="button">Деформация</button><button role="tab" id="tab-timeline" data-view="timeline" aria-controls="view-panel" aria-selected="false" tabindex="-1" type="button">Анимация</button></div>
+        <div class="gallery-body" id="view-panel" role="tabpanel" aria-labelledby="tab-workspace" tabindex="0">
+          <button type="button" id="screen-open" class="screen-open" aria-label="Увеличить снимок рабочего окна"><img id="screen" data-img="workspace" src="./assets/workspace.webp" loading="lazy" decoding="async" width="1380" height="820" alt="На холсте тёмный лисёнок с кремовой грудкой и рыжим кончиком хвоста. Справа видны кисти, палитра и слои рисунка."><span class="zoom-symbol" aria-hidden="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-expand"></use></svg></span></button>
+          <div class="gallery-copy"><h3 id="view-title">Линия под нажимом пера</h3><p id="view-description">Нажим меняет толщину штриха. У кисти можно настроить стабилизацию и длину тонкого кончика. Для симметричного узора включите радиальную мультикисть и поставьте её центр на холсте.</p><kbd id="view-key" hidden></kbd></div>
+        </div>
+      </div>
+      <noscript><div class="text-views"><section><h3>Цвет можно поправить позже</h3><p>Соберите эскиз и краску в папки. Корректирующий слой меняет тон и контраст, а маска ограничивает правку нужным участком. Параметры кривых и цветового баланса можно открыть снова.</p></section><section><h3>Образец рядом с рисунком</h3><p>Закрепите референс у края холста, увеличьте нужную деталь и возьмите с неё цвет. Образец сохраняется вместе с проектом. При экспорте в PNG он остаётся за пределами рисунка.</p></section><section><h3>Поворот, масштаб и изгиб</h3><p>Девять узлов сетки позволяют выгнуть отдельную часть рисунка. Если превратить слой в смарт-объект, его исходное изображение сохранится для следующей правки.</p></section><section><h3>Своя дорожка для каждой части</h3><p>Ключи задают, когда меняется поза. У головы и хвоста могут быть разные интервалы. Потяните верхнюю границу шкалы, чтобы оставить больше места холсту, и включите соседние кадры на просвет.</p></section></div></noscript>
+    </div>
+  </section>
+  <section class="news-section section shell" id="updates" aria-labelledby="news-title">
+    <header class="section-head"><h2 id="news-title">Новости разработки</h2><a class="more" href="news/index.html">Все новости <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a></header>
+    <div class="news-grid"><article class="news-card"><a href="news/zalivka-pod-konturom.html"><div class="news-image"><img data-img="news-fill" src="./assets/news-fill.webp" alt="" width="900" height="450" loading="lazy" decoding="async"></div><div class="meta"><span>Рисование</span><time datetime="2026-12-02">2 декабря 2026</time></div><h3>Заливка под контуром</h3></a></article><article class="news-card"><a href="news/kadry-na-prosvet.html"><div class="news-image"><img data-img="news-timeline" src="./assets/news-timeline.webp" alt="" width="900" height="450" loading="lazy" decoding="async"></div><div class="meta"><span>Анимация</span><time datetime="2026-12-02">2 декабря 2026</time></div><h3>Соседние кадры на просвет</h3></a></article><article class="news-card"><a href="news/tsvet-i-effekty-sloya.html"><div class="news-image"><img data-img="news-color" src="./assets/news-color.webp" alt="" width="900" height="450" loading="lazy" decoding="async"></div><div class="meta"><span>Цвет</span><time datetime="2026-12-01">1 декабря 2026</time></div><h3>Цвет и эффекты на слоях</h3></a></article></div>
+  </section>
+  <section class="sample-section section shell" id="animation" aria-labelledby="sample-title">
+    <header class="section-head"><h2 id="sample-title">Попробовать на этюде</h2></header>
+    <div class="sample-grid">
+      <div class="sample-image" id="sample-stage">
+        <img id="sample-art" data-img="cover" src="./assets/cover.webp" loading="lazy" decoding="async" width="1200" height="800" alt="Тёмный лисёнок с кремовой грудкой и рыжим кончиком хвоста приподнял переднюю лапу.">
+        <canvas id="sample-canvas" width="1200" height="800" aria-label="Поле для пробного штриха пером, мышью или пальцем"></canvas>
+      </div>
+      <div class="sample-controls">
+        <div class="sample-group"><h3>Слои</h3><div class="segmented"><button type="button" id="pencil-layer" aria-pressed="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-eye"></use></svg> Контур</button><button type="button" id="color-layer" aria-pressed="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-eye"></use></svg> Цвет</button></div></div>
+        <div class="sample-group"><h3>Кадры <span class="count" id="frame-count">1 / 8</span></h3><div class="frames" id="frames" role="group" aria-label="Выбрать кадр"><button data-frame="0" aria-label="Кадр 1" type="button" aria-pressed="true">1</button><button data-frame="1" aria-label="Кадр 2" type="button" aria-pressed="false">2</button><button data-frame="2" aria-label="Кадр 3" type="button" aria-pressed="false">3</button><button data-frame="3" aria-label="Кадр 4" type="button" aria-pressed="false">4</button><button data-frame="4" aria-label="Кадр 5" type="button" aria-pressed="false">5</button><button data-frame="5" aria-label="Кадр 6" type="button" aria-pressed="false">6</button><button data-frame="6" aria-label="Кадр 7" type="button" aria-pressed="false">7</button><button data-frame="7" aria-label="Кадр 8" type="button" aria-pressed="false">8</button></div><button type="button" class="play" id="play" aria-pressed="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg> Воспроизвести</button></div>
+        <div class="sample-group"><h3>Проба кисти</h3><div class="brushes" role="group" aria-label="Инструмент"><button type="button" data-brush="pencil" aria-pressed="true">Карандаш</button><button type="button" data-brush="ink" aria-pressed="false">Тушь</button></div><div class="stroke-actions"><button type="button" id="example-stroke">Пример штриха</button><button type="button" id="clear-stroke" disabled>Очистить</button></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+  </main>
+  <footer class="footer">
+    <div class="shell foot-inner">
+      <a href="#cover" class="brand foot-brand"><img src="./assets/paw.webp" width="32" height="32" alt=""> ArtFoxStudio Desktop</a>
+      <nav aria-label="В нижней части страницы"><a href="#about">О программе</a><a href="features.html">Возможности</a><a href="news/index.html">Новости</a><a href="release.html">Первый выпуск</a></nav>
+    </div>
+  </footer>
+  <dialog id="lightbox" aria-labelledby="lightbox-title"><div class="lightbox-top"><strong id="lightbox-title"></strong><button class="icon-button" id="lightbox-close" type="button" aria-label="Закрыть снимок"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button></div><img id="lightbox-image" alt=""></dialog>
+  
+  <script type="application/json" id="site-data">{"views":[{"id":"workspace","tab":"Кисти","title":"Линия под нажимом пера","description":"Нажим меняет толщину штриха. У кисти можно настроить стабилизацию и длину тонкого кончика. Для симметричного узора включите радиальную мультикисть и поставьте её центр на холсте.","alt":"На холсте тёмный лисёнок с кремовой грудкой и рыжим кончиком хвоста. Справа видны кисти, палитра и слои рисунка."},{"id":"balance","tab":"Слои и цвет","title":"Цвет можно поправить позже","description":"Соберите эскиз и краску в папки. Корректирующий слой меняет тон и контраст, а маска ограничивает правку нужным участком. Параметры кривых и цветового баланса можно открыть снова.","alt":"Открытый поверх этюда диалог цветового баланса с тремя ползунками и выбором тонового диапазона."},{"id":"references","tab":"Референсы","title":"Образец рядом с рисунком","description":"Закрепите референс у края холста, увеличьте нужную деталь и возьмите с неё цвет. Образец сохраняется вместе с проектом. При экспорте в PNG он остаётся за пределами рисунка.","alt":"Панель с увеличенной мордой лиса стоит слева от холста с полным рисунком."},{"id":"transform","tab":"Деформация","title":"Поворот, масштаб и изгиб","description":"Девять узлов сетки позволяют выгнуть отдельную часть рисунка. Если превратить слой в смарт-объект, его исходное изображение сохранится для следующей правки.","shortcut":"Ctrl + T","alt":"На этюде видна сетка деформации с девятью узлами."},{"id":"timeline","tab":"Анимация","title":"Своя дорожка для каждой части","description":"Ключи задают, когда меняется поза. У головы и хвоста могут быть разные интервалы. Потяните верхнюю границу шкалы, чтобы оставить больше места холсту, и включите соседние кадры на просвет.","alt":"Под рисунком лисёнка открыта шкала анимации. На дорожках позы и хвоста видны ключи."}],"pages":{"home":"index.html","features":"features.html","release":"release.html","news":"news/index.html","news/zalivka-pod-konturom":"news/zalivka-pod-konturom.html","news/kadry-na-prosvet":"news/kadry-na-prosvet.html","news/tsvet-i-effekty-sloya":"news/tsvet-i-effekty-sloya.html"},"featureTopics":["smoothing","brushes","linework","layers","selection","color","timeline","workspace","formats"]}</script><script type="application/json" id="asset-data">{"cover":"./assets/cover.webp","pencil":"./assets/pencil.webp","paint":"./assets/paint.webp","workspace":"./assets/workspace.webp","balance":"./assets/balance.webp","references":"./assets/references.webp","transform":"./assets/transform.webp","timeline":"./assets/timeline.webp","news-fill":"./assets/news-fill.webp","news-timeline":"./assets/news-timeline.webp","news-color":"./assets/news-color.webp","stabilizer-0":"./assets/stabilizer-0.webp","stabilizer-8":"./assets/stabilizer-8.webp","stabilizer-15":"./assets/stabilizer-15.webp","stabilizer-s7":"./assets/stabilizer-s7.webp","pose-1":"./assets/pose-1.webp","pose-2":"./assets/pose-2.webp","pose-3":"./assets/pose-3.webp","pose-4":"./assets/pose-4.webp","pose-5":"./assets/pose-5.webp","pose-6":"./assets/pose-6.webp","pose-7":"./assets/pose-7.webp"}</script>
+  <script src="./assets/site.js" defer></script>
+</body>
+</html>
