@@ -329,3 +329,8 @@ kbd { display:inline-block; margin-top:19px; padding:4px 9px; font:13px/1.4 Cons
   .feature-toc ul { grid-template-columns:1fr; }
   .stroke-demo fieldset { padding-inline:10px; }
 }
+
+.release-actions { align-items:center; }
+.release-brushes { margin-top:32px; border-top:1px solid var(--rule); padding-top:22px; }
+.release-brushes h2 { font-size:clamp(20px,2vw,26px); line-height:1.24; }
+.release-brushes p { margin:12px 0; color:var(--soft); line-height:1.55; }
