@@ -1,0 +1,137 @@
+name: Publish ArtFoxStudio Desktop 0.17.2
+on:
+  push:
+    branches: [release-windows-0.17.2]
+    paths: ['.github/workflows/publish-windows-0.17.2.yml']
+permissions: {}
+concurrency:
+  group: publish-artfox-windows-0.17.2
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: vulgarfox-svg/artfoxstudio
+      TAG: v0.17.2
+      TARGET: 3d5b9a563851b08c9cb36b985b8070648e83ae5e
+      EXE: ArtFoxStudio-Setup-0.17.2.exe
+      PACK: ArtFoxStudio-Forest-Atmosphere-V2.zip
+    steps:
+      - name: Verify the two tested distribution files
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/git/blobs/d30d28eb4283ca8e1084a321084d8c41fd51e122" --jq .content | base64 --decode > "$EXE"
+          gh api "repos/$GH_REPO/git/blobs/594a4ebdfc08545cf17801b3c555c9d681b0dc09" --jq .content | base64 --decode > "$PACK"
+          echo "97d91b112e66c2256063424ff847f3558a2ea637f92a3550cce0bf472a8c1046  $EXE" > SHA256SUMS
+          echo "399fbd58cd9d9261d948b8aa0a47f10ee850c44f4800bc35c22fce2bd65fc88b  $PACK" >> SHA256SUMS
+          sha256sum --check SHA256SUMS
+      - name: Publish the verified installer and brush collection
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > notes.md <<'NOTES'
+          Исправлена вставка изображений из Telegram Desktop на холст в Windows. По Ctrl+V фотография появляется на отдельном слое с угловыми маркерами. Настоящая прозрачность PNG сохраняется. Если изображение целиком прозрачно, редактор сообщает об этом без создания пустого слоя.
+           
+          [Скачать установщик для Windows](https://github.com/vulgarfox-svg/artfoxstudio/releases/download/v0.17.2/ArtFoxStudio-Setup-0.17.2.exe)  
+          [Скачать кисти «Лес и атмосфера V2»](https://github.com/vulgarfox-svg/artfoxstudio/releases/download/v0.17.2/ArtFoxStudio-Forest-Atmosphere-V2.zip)
+          
+          **Как добавить кисти**
+          
+          Распакуйте ZIP. В панели «Кисти» щёлкните правой кнопкой по списку и выберите «Импорт кистей…». Для первой установки откройте «Лес и атмосфера V2 — все 16 кистей.sbrush». Если уже установлен первый набор «Лес и атмосфера», выберите «Лес V2 — только 3 исправления.sbrush».
+          
+          В набор входят «Сосна · живая крона», «Облака · перистая вуаль» и «Облака · цельная кучевая масса». Установщик и оба варианта импорта проверены в отдельном профиле Windows.
+          NOTES
+          rid=$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" --jq '.[] | select(.tag_name=="v0.17.2") | .id')
+          if [[ -z "$rid" ]]; then
+            jq -n --rawfile notes notes.md --arg target "$TARGET" --arg tag "$TAG" '{tag_name:$tag,target_commitish:$target,name:"ArtFoxStudio Desktop 0.17.2 для Windows",body:($notes|rtrimstr("\n")),draft:true,prerelease:false}' > request.json
+            rid=$(gh api --method POST "repos/$GH_REPO/releases" --input request.json --jq .id)
+          fi
+          api="repos/$GH_REPO/releases/$rid"
+          gh api "$api" > release.json
+          jq -e --rawfile notes notes.md --arg target "$TARGET" '.body==($notes|rtrimstr("\n")) and .target_commitish==$target and .prerelease==false' release.json >/dev/null
+          if jq -e .draft release.json >/dev/null; then
+            for file in "$EXE" "$PACK"; do
+              if ! jq -e --arg file "$file" '.assets | any(.name==$file)' release.json >/dev/null; then
+                gh release upload "$TAG" "$file" --repo "$GH_REPO"
+              fi
+            done
+          fi
+          gh api "$api" > release.json
+          jq -e '(.assets|length)==2' release.json >/dev/null
+          for file in "$EXE" "$PACK"; do
+            expected=$(sha256sum "$file" | cut -d" " -f1)
+            size=$(stat --format=%s "$file")
+            jq -e --arg name "$file" --arg hash "sha256:$expected" --argjson size "$size" '.assets | any(.name==$name and .size==$size and .digest==$hash and .state=="uploaded")' release.json >/dev/null
+          done
+          if jq -e .draft release.json >/dev/null; then
+            gh api --method PATCH "$api" -F draft=false -f make_latest=true --jq .html_url
+          fi
+
+  public-downloads:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 6
+    steps:
+      - name: Download the published files without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="https://github.com/vulgarfox-svg/artfoxstudio/releases/download/v0.17.2/"
+          curl -q --fail --silent --show-error --location --retry 5 --retry-all-errors "https://github.com/vulgarfox-svg/artfoxstudio/releases/tag/v0.17.2" -o release.html
+          curl -q --fail --silent --show-error --location --retry 5 --retry-all-errors "$root"ArtFoxStudio-Setup-0.17.2.exe -o installer.exe
+          curl -q --fail --silent --show-error --location --retry 5 --retry-all-errors "$root"ArtFoxStudio-Forest-Atmosphere-V2.zip -o brushes.zip
+          echo '97d91b112e66c2256063424ff847f3558a2ea637f92a3550cce0bf472a8c1046  installer.exe' | sha256sum --check
+          echo '399fbd58cd9d9261d948b8aa0a47f10ee850c44f4800bc35c22fce2bd65fc88b  brushes.zip' | sha256sum --check
+
+  public-site:
+    needs: public-downloads
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 20
+    steps:
+      - name: Follow the published buttons as a signed-out visitor
+        shell: python
+        run: |
+          import hashlib, time, urllib.request
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.urls = []
+              def handle_starttag(self, tag, attrs):
+                  if tag == 'a': self.urls.append(dict(attrs).get('href', ''))
+          site = 'https://vulgarfox-svg.github.io/artfoxstudio/'
+          base = 'https://github.com/vulgarfox-svg/artfoxstudio/releases/download/v0.17.2/'
+          files = {'ArtFoxStudio-Setup-0.17.2.exe': '97d91b112e66c2256063424ff847f3558a2ea637f92a3550cce0bf472a8c1046', 'ArtFoxStudio-Forest-Atmosphere-V2.zip': '399fbd58cd9d9261d948b8aa0a47f10ee850c44f4800bc35c22fce2bd65fc88b'}
+          paths = {base + n for n in files}
+          def fetch(url):
+              request = urllib.request.Request(url, headers={'User-Agent':'ArtFoxStudio-Public-Download-Check','Cache-Control':'no-cache'})
+              with urllib.request.urlopen(request, timeout=25) as response:
+                  return response.read()
+          for attempt in range(65):
+              try:
+                  found = {}
+                  for path in ('', 'release.html'):
+                      parser = Links()
+                      parser.feed(fetch(site + path + '?verify=0.17.2-' + str(attempt)).decode('utf-8-sig'))
+                      found[path] = {urljoin(site + path, url) for url in parser.urls} & paths
+                  if base + 'ArtFoxStudio-Setup-0.17.2.exe' in found[''] and found['release.html'] == paths:
+                      break
+              except OSError as error:
+                  print(error)
+              time.sleep(15)
+          else: raise RuntimeError('Published Pages buttons were not found')
+          for url in sorted(found['release.html']):
+              data = fetch(url)
+              name = url.rsplit('/',1)[1]
+              digest = hashlib.sha256(data).hexdigest()
+              assert digest == files[name], name
+              print(f'{name} {len(data)} bytes SHA-256 {digest}')
