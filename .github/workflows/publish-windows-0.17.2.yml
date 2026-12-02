@@ -2,7 +2,7 @@ name: Publish ArtFoxStudio Desktop 0.17.2
 on:
   push:
     branches: [release-windows-0.17.2]
-    paths: ['.github/workflows/publish-windows-0.17.2.yml']
+  workflow_dispatch:
 permissions: {}
 concurrency:
   group: publish-artfox-windows-0.17.2
