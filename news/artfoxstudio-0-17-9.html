@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru" data-theme="light" data-mode="static" data-base="../" data-page="news/zalivka-pod-konturom">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#153449">
+  <meta name="description" content="Теперь панели можно откреплять по одной. Когда освобождается место, соседние панели его занимают, а значки и списки не мельчают.">
+  <title>ArtFoxStudio 0.17.9: панели без тесноты | ArtFoxStudio Desktop</title>
+  <link rel="icon" type="image/webp" href="../assets/paw.webp">
+  <script>
+    document.documentElement.classList.add('has-js');
+    try {
+      const preference = localStorage.getItem('artfox.site.theme');
+      if (preference === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+    if (document.documentElement.dataset.mode === 'portable' && location.hash.startsWith('#/')) document.documentElement.dataset.reader = 'true';
+  </script>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14A8.6 8.6 0 0 1 10 3.8 8.7 8.7 0 1 0 20.2 14Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/></symbol><symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m2 4.3 8.1-1.1v8.1H2zm9.5-1.3L22 1.5v9.8H11.5zM2 12.7h8.1v8L2 19.6zm9.5 0H22v9.8l-10.5-1.6z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14m-5-5 5 5-5 5"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M19.5 12h-14m5-5-5 5 5 5"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M8.5 3.5h-5v5m12-5h5v5m-17 7v5h5m12-5v5h-5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.6"/></symbol><symbol id="i-off" viewBox="0 0 24 24"><path d="m3 3 18 18M10 6.2C16 5 19.6 9.5 22 12a19 19 0 0 1-3.9 3.9M6.5 7.6A22 22 0 0 0 2 12s3.6 6 10 6c1.3 0 2.7-.3 3.9-.8"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.6a.8.8 0 0 1 1.2-.7l11 7.4a.86.86 0 0 1 0 1.4l-11 7.4a.8.8 0 0 1-1.2-.7Z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.5 4h3.8v16H6.5zm7.2 0h3.8v16h-3.8z"/></symbol></defs></svg>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="mast">
+    <div class="shell mast-inner">
+      <a class="brand" href="../index.html#cover" aria-label="ArtFoxStudio, главная"><img src="../assets/paw.webp" width="38" height="38" alt=""><span>ArtFoxStudio</span></a>
+      <nav class="navigation" id="navigation" aria-label="Главное меню">
+        <a href="../index.html#about" data-nav="about">О программе</a>
+        <a href="../features.html" data-nav="features">Возможности</a>
+        <a href="index.html" data-nav="news" aria-current="page">Новости</a>
+      </nav>
+      <div class="mast-actions">
+        <button id="theme" class="icon-button" type="button" aria-label="Включить тёмную тему" title="Включить тёмную тему"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg></button>
+        <a class="release-link" href="../release.html" data-nav="release"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-windows"></use></svg><span>Выпуск</span></a>
+        <button class="icon-button menu-button" id="menu-button" aria-expanded="false" aria-controls="navigation" aria-label="Открыть меню" type="button"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <article class="shell reader-shell"><div class="article-layout">
+<a class="back-link" href="index.html"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg> Все новости</a>
+<div class="meta"><span>Выпуск</span><time datetime="2026-12-06">6 декабря 2026</time></div>
+<h1 class="article-title" data-focus tabindex="-1">ArtFoxStudio 0.17.9: панели без тесноты</h1>
+<p class="article-intro">Теперь панели можно откреплять по одной. Когда освобождается место, соседние панели его занимают, а значки и списки не мельчают.</p>
+<figure class="article-image"><img src="../assets/workspace.webp" alt="Холст и панели редактора ArtFoxStudio" width="1380" height="820" loading="lazy" decoding="async"></figure>
+<div class="body-copy">
+<section><h2>Панели можно переставлять отдельно</h2><p>«Цвет», «Навигатор», «Образцы», «Кисти» и «Слои» теперь можно откреплять и возвращать по отдельности. Например, если вынести «Кисти» на холст, «Слои» займут освободившееся место, но их строки и значки не станут меньше.</p></section>
+<section><h2>Не нужно настраивать всё заново</h2><p>Раскладка сохраняется после перезапуска. В этом выпуске изменили работу панелей. Доработка кистей Line остаётся отдельной задачей.</p></section>
+</div>
+<nav class="release-actions" aria-label="Скачать выпуск"><a class="button" href="https://github.com/vulgarfox-svg/artfoxstudio/releases/download/v0.17.9/ArtFoxStudio-Setup-0.17.9.exe">Скачать 0.17.9 для Windows</a><a class="inline-link" href="https://github.com/vulgarfox-svg/artfoxstudio/releases/tag/v0.17.9">Выпуск на GitHub</a></nav>
+</div></article>
+  </main>
+  <footer class="footer">
+    <div class="shell foot-inner">
+      <a href="../index.html#cover" class="brand foot-brand"><img src="../assets/paw.webp" width="32" height="32" alt=""> ArtFoxStudio Desktop</a>
+      <nav aria-label="В нижней части страницы"><a href="../index.html#about">О программе</a><a href="../features.html">Возможности</a><a href="index.html">Новости</a><a href="../release.html">Текущий выпуск</a></nav>
+    </div>
+  </footer>
+  
+  
+  <script type="application/json" id="site-data">{"views":[],"pages":{"home":"index.html","features":"features.html","release":"release.html","news":"news/index.html","news/artfoxstudio-0-17-9":"news/artfoxstudio-0-17-9.html","news/zalivka-pod-konturom":"news/zalivka-pod-konturom.html","news/kadry-na-prosvet":"news/kadry-na-prosvet.html","news/tsvet-i-effekty-sloya":"news/tsvet-i-effekty-sloya.html"},"featureTopics":["smoothing","brushes","linework","layers","selection","color","timeline","workspace","formats"]}</script>
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>
